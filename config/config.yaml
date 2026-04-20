@@ -1,0 +1,77 @@
+app:
+  name: "语音陪伴助手"
+  version: "1.0.0"
+
+wake_word:
+  model_path: "./models/wake_word_model"
+  sensitivity: 0.5
+  timeout_seconds: 60  # 测试用30秒，正式使用改为 300（5分钟）
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_size: 1024
+  record_timeout: 60  # 最大录音时长（秒）
+
+stt:
+  model: "base"  # whisper model size: tiny/base/small/medium/large
+  language: "zh"
+  device: "auto"  # auto/cpu/cuda
+
+# =============================================================================
+# LLM 配置 - 语言模型
+# =============================================================================
+# 支持 providers: openai / anthropic / local
+llm:
+  provider: "openai"             # MiniMax 使用 OpenAI 兼容接口
+  # ---------------------------------------------------------------------------
+  # API Key 设置（方式1：直接填写）
+  # ---------------------------------------------------------------------------
+  api_key: ""                    # 👈 在这里填写你的 API Key
+
+  # ---------------------------------------------------------------------------
+  # API Key 设置（方式2：环境变量，推荐）
+  #   export OPENAI_API_KEY="your-key"        # OpenAI
+  #   export ANTHROPIC_API_KEY="your-key"    # Anthropic/Claude
+  #   export API_KEY="your-key"               # 通用方式
+  # ---------------------------------------------------------------------------
+
+  base_url: "https://api.minimax.chat/v1"  # MiniMax OpenAI 兼容接口
+  model: "MiniMax-M2.7"                        # 模型名称
+
+  # 流式输出（建议开启，体验更好）
+  stream: true
+
+  # 生成参数
+  max_tokens: 5000              # 最大生成token数
+  temperature: 0.7               # 创造性参数 (0.0-1.0)
+
+# =============================================================================
+# TTS 配置 - 文本转语音
+# =============================================================================
+tts:
+  enabled: true                  # 是否启用 TTS
+  provider: "minimax"            # 提供商: minimax / openai / azure
+  api_key: ""                    # 👈 MiniMax API Key
+  base_url: "https://api.minimaxi.com"   # API 地址
+  model: "speech-2.8-hd"          # MiniMax TTS 模型
+  voice_id: "Chinese (Mandarin)_Warm_Girl"  # 音色选择
+  speed: 1.0                     # 语速 (0.5-2.0)
+  volume: 1.0                    # 音量 (0.0-1.0)
+  pitch: 0                       # 音调 (-50~50)
+  output_format: "mp3"            # 输出格式: mp3 / pcm / wav
+
+# =============================================================================
+# 视觉模型配置
+# =============================================================================
+vision:
+  enabled: true                  # 是否启用视觉功能
+  provider: "minimax"            # 提供商
+  api_key: ""                    # 👈 视觉模型的 API Key
+  base_url: "https://api.minimaxi.com"   # API 地址
+  model: "vlm"       # 视觉模型名称
+
+logging:
+  level: "INFO"
+  file: "./logs/app.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

@@ -1,0 +1,33 @@
+# 语音陪伴助手 - 依赖列表
+
+# 核心依赖
+pyyaml>=6.0
+
+# 音频处理
+pyaudio>=0.2.14
+numpy>=1.24.0
+
+# 语音识别 (Whisper)
+# 安装方式: pip install openai-whisper
+# 或单独安装: pip install whisper
+
+# LLM 支持
+openai>=1.0.0
+anthropic>=0.18.0
+
+# TTS 支持
+requests>=2.28.0  # MiniMax TTS HTTP 请求
+
+# 音频播放
+pygame>=2.5.0     # 用于 TTS 音频播放
+pydub>=0.25.0    # 用于音频格式转换 (mp3 -> wav)
+
+# 唤醒词检测 (可选)
+# pvporcupine>=3.0.0
+
+# 工具库
+librosa>=0.10.0  # 用于音频重采样
+
+# 截图支持 (二选一)
+pillow>=10.0.0   # 截图功能（PIL）
+# mss>=9.0.0     # 备选：跨平台截图库
